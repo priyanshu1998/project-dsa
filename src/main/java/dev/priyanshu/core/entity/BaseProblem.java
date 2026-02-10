@@ -5,6 +5,5 @@ import lombok.Data;
 
 @Data
 public abstract class BaseProblem {
-    @JsonIgnore
-    String link;
+  @JsonIgnore String link;
 }

@@ -1,11 +1,10 @@
 package dev.priyanshu.core.adapter;
 
-import lombok.Data;
-
 import java.util.List;
+import lombok.Data;
 
 @Data
 public class CodeforcesRequest {
-    List<String> tags;
-    String problemsetName;
+  List<String> tags;
+  String problemsetName;
 }
