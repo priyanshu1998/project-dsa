@@ -1,23 +1,12 @@
 package dev.priyanshu.codeforces.entity;
 
-enum ScoringType {
-  CF,
-  IOI,
-  ICPC
-}
+import lombok.Data;
 
-enum ContestPhase {
-  BEFORE,
-  CODING,
-  PENDING,
-  PENDING_SYSTEM_TEST,
-  FINISHED
-}
-
+@Data
 public class Contest {
   Integer id;
   String name;
-  ScoringType type;
+  ContestType type;
   ContestPhase phase;
   Boolean frozen;
   Integer duringSeconds;
@@ -27,10 +16,9 @@ public class Contest {
   String preparedBy;
   String websiteUrl;
   String description;
-  Integer difficulty; // Integer. Can be absent. From 1 to 5. Larger number means more difficult
-  // problems.
+  Integer difficulty;
   String kind;
-  String icpc;
+  String icpcRegion;
   String country;
   String city;
   String season;

@@ -15,6 +15,7 @@ public class Problem extends BaseProblem {
   String problemsetName;
   String index;
   String name;
+  ProblemType type;
   Double point;
   Integer rating;
   List<String> tags;

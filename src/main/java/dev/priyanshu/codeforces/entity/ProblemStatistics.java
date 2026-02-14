@@ -1,3 +1,10 @@
 package dev.priyanshu.codeforces.entity;
 
-public class ProblemStatistics {}
+import lombok.Data;
+
+@Data
+public class ProblemStatistics {
+  Integer contestId;
+  String index;
+  Integer solvedCount;
+}
