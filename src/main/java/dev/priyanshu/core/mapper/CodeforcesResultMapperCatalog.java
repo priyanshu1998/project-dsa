@@ -60,4 +60,7 @@ public class CodeforcesResultMapperCatalog {
 
   public static CodeforcesResponseMapper HACK_LIST_API_MAPPER =
       CodeforcesResultMapperCatalog.mappingStrategy(ResultType.HACK_LIST);
+
+  public static CodeforcesResponseMapper RATING_CHANGES_API_MAPPER =
+      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.RATING_CHANGE_LIST);
 }

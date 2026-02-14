@@ -16,7 +16,7 @@ import org.apache.hc.core5.net.URIBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ProblemSetAdapter extends CodeforceRESTAdapter {
+public class ProblemSetAdapter extends CodeforcesRESTAdapter {
   private static final String CODEFORCES = "codeforces.com"; // host
   private static final String PROBLEMS_API = "/api/problemset.problems";
   private static final String RECENT_STATUS_API = "/api/problemset.recentStatus";

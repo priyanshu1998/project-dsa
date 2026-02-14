@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
   @JsonSubTypes.Type(value = ProblemSetResult.class, name = ResultType.PROBLEM_SET),
   @JsonSubTypes.Type(value = ContestListResult.class, name = ResultType.CONTEST_LIST),
   @JsonSubTypes.Type(value = RecentStatusResult.class, name = ResultType.RECENT_ACTION_LIST),
-  @JsonSubTypes.Type(value = HackListResult.class, name = ResultType.HACK_LIST)
+  @JsonSubTypes.Type(value = HackListResult.class, name = ResultType.HACK_LIST),
+  @JsonSubTypes.Type(value = RecentStatusResult.class, name = ResultType.RATING_CHANGE_LIST)
 })
 public abstract class CodeforcesResult {}

@@ -10,8 +10,8 @@ import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public abstract class CodeforceRESTAdapter {
-  private static final Logger LOGGER = LoggerFactory.getLogger(CodeforceRESTAdapter.class);
+public abstract class CodeforcesRESTAdapter {
+  private static final Logger LOGGER = LoggerFactory.getLogger(CodeforcesRESTAdapter.class);
 
   private static final BiFunction<URI, CodeforcesResponseMapper, CodeforcesResponse> GET =
       (uri, mapper) -> {
@@ -32,7 +32,7 @@ public abstract class CodeforceRESTAdapter {
         }
       };
 
-  CodeforcesResponse invokeGetRequest(URI uri, CodeforcesResponseMapper mapper) {
+  protected CodeforcesResponse invokeGetRequest(URI uri, CodeforcesResponseMapper mapper) {
     return GET.apply(uri, mapper);
   }
 }

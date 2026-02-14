@@ -9,4 +9,5 @@ public class ResultType {
   // ContestAdapter result type
   public static final String CONTEST_LIST = "contestList";
   public static final String HACK_LIST = "hackList";
+  public static final String RATING_CHANGE_LIST = "ratingChangeList";
 }

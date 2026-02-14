@@ -17,7 +17,7 @@ import org.apache.hc.core5.net.URIBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class ContestAdapter extends CodeforceRESTAdapter {
+public class ContestAdapter extends CodeforcesRESTAdapter {
   private static final String CODEFORCES = "codeforces.com"; // host
   private static final String HACKS_API = "/api/contest.hacks";
   private static final String LIST_API = "/api/contest.list";
@@ -50,6 +50,21 @@ public class ContestAdapter extends CodeforceRESTAdapter {
     return builder.build();
   }
 
+  private static URI getRatingChangesURI(CodeforcesRequest request) throws URISyntaxException {
+    LOGGER.trace("getRatingChangesURI, request: {}", request);
+
+    var builder =
+        new URIBuilder()
+            .setScheme(URIScheme.HTTPS.getId())
+            .setHost(CODEFORCES)
+            .setPath(RATING_CHANGES_API);
+
+    Optional.ofNullable(request.getContestId())
+        .ifPresent(v -> builder.setParameter(contestId, String.valueOf(v)));
+
+    return builder.build();
+  }
+
   @RequestParams(optional = {gym, groupCode})
   public CodeforcesResponse getContests(CodeforcesRequest request) {
     try {
@@ -70,6 +85,19 @@ public class ContestAdapter extends CodeforceRESTAdapter {
     try {
       var uri = getHacksURI(request);
       return invokeGetRequest(uri, CodeforcesResultMapperCatalog.HACK_LIST_API_MAPPER);
+    } catch (URISyntaxException ex) {
+      LOGGER.error(ex.getMessage());
+      var errorResponse = new CodeforcesResponse();
+      errorResponse.setStatus("500");
+      return errorResponse;
+    }
+  }
+
+  @RequestParams(required = {contestId})
+  public CodeforcesResponse getRatingChanges(CodeforcesRequest request) {
+    try {
+      var uri = getRatingChangesURI(request);
+      return invokeGetRequest(uri, CodeforcesResultMapperCatalog.RATING_CHANGES_API_MAPPER);
     } catch (URISyntaxException ex) {
       LOGGER.error(ex.getMessage());
       var errorResponse = new CodeforcesResponse();
