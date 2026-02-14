@@ -1,6 +1,6 @@
 package dev.priyanshu.codeforces.entity;
 
-public enum Verdict {
+public enum SubmissionVerdict {
   FAILED,
   OK,
   PARTIAL,

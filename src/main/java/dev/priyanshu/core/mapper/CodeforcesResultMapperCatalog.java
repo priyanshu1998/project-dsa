@@ -48,12 +48,16 @@ public class CodeforcesResultMapperCatalog {
     };
   }
 
-  //
+  // ProblemSet Adapter
   public static CodeforcesResponseMapper PROBLEMSET_API_MAPPER =
       CodeforcesResultMapperCatalog.mappingStrategy(ResultType.PROBLEM_SET);
   public static CodeforcesResponseMapper RECENT_STATUS_API_MAPPER =
       CodeforcesResultMapperCatalog.mappingStrategy(ResultType.RECENT_ACTION_LIST);
 
+  // Contest Adapter
   public static CodeforcesResponseMapper CONTEST_LIST_API_MAPPER =
       CodeforcesResultMapperCatalog.mappingStrategy(ResultType.CONTEST_LIST);
+
+  public static CodeforcesResponseMapper HACK_LIST_API_MAPPER =
+      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.HACK_LIST);
 }

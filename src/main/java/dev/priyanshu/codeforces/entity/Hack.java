@@ -8,7 +8,7 @@ public class Hack {
   Long creationTimeSeconds;
   Party hacker;
   Party defender;
-  Verdict verdict;
+  HackVerdict verdict;
   Problem problem;
   String test;
   HackMetadata judgeProtocol;

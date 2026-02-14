@@ -11,7 +11,7 @@ public class Submission {
   Problem problem;
   Party author;
   String programmingLanguage;
-  Verdict verdict;
+  SubmissionVerdict verdict;
   String testSet;
   Integer passedTestCount;
   Integer timeConsumedMillis;

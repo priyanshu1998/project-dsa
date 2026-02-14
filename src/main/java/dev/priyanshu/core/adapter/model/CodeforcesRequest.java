@@ -16,4 +16,7 @@ public class CodeforcesRequest {
 
   private Integer count;
   private Integer maxCount;
+
+  private Long contestId;
+  private Boolean asManager;
 }

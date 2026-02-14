@@ -14,4 +14,15 @@ class ContestAdapterTest {
     var catalog = adapter.getContests(req);
     System.out.println(catalog);
   }
+
+  @Test
+  void hackList() {
+    var adapter = new ContestAdapter();
+
+    var req = new CodeforcesRequest();
+    req.setContestId(556L);
+    var hacks = adapter.getHacks(req);
+
+    System.out.println(hacks);
+  }
 }
