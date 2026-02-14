@@ -2,8 +2,10 @@ package dev.priyanshu.core.adapter.model;
 
 import java.util.List;
 import lombok.Data;
+import lombok.experimental.FieldNameConstants;
 
 @Data
+@FieldNameConstants
 public class CodeforcesRequest {
 
   private List<String> tags;
@@ -11,4 +13,7 @@ public class CodeforcesRequest {
 
   private Boolean gym;
   private String groupCode;
+
+  private Integer count;
+  private Integer maxCount;
 }

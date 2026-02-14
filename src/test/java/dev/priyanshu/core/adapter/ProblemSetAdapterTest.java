@@ -17,4 +17,15 @@ class ProblemSetAdapterTest {
     var catalog = adapter.getProblems(req);
     System.out.println(catalog);
   }
+
+  @Test
+  void getRecentStatus() {
+    var adapter = new ProblemSetAdapter();
+
+    var req = new CodeforcesRequest();
+    req.setMaxCount(20);
+
+    var recentStatus = adapter.getRecentActions(req);
+    System.out.println(recentStatus);
+  }
 }
