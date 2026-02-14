@@ -1,4 +1,4 @@
-package dev.priyanshu.core.adapter;
+package dev.priyanshu.core.adapter.model;
 
 import lombok.Data;
 import lombok.experimental.FieldNameConstants;
@@ -6,7 +6,7 @@ import lombok.experimental.FieldNameConstants;
 @Data
 @FieldNameConstants
 public class CodeforcesResponse {
-  String status;
-  String comment;
-  CodeforcesResult result;
+  private String status;
+  private String comment;
+  private CodeforcesResult result;
 }

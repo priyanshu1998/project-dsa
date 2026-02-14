@@ -1,14 +1,17 @@
-package dev.priyanshu.core.adapter;
+package dev.priyanshu.core.adapter.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import dev.priyanshu.codeforces.entity.Problem;
 import dev.priyanshu.codeforces.entity.ProblemStatistics;
 import java.util.List;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
-@JsonTypeName(ProblemSetResult.PROBLEM_SET)
+@Data
+@EqualsAndHashCode(callSuper = false)
+@JsonTypeName(ResultType.PROBLEM_SET)
 public class ProblemSetResult extends CodeforcesResult {
-  public static final String PROBLEM_SET = "problemSet";
 
   @JsonProperty("problems")
   List<Problem> problemList;

@@ -1,7 +1,6 @@
-package dev.priyanshu.adapter.rest;
+package dev.priyanshu.core.adapter;
 
-import dev.priyanshu.core.adapter.CodeforcesRequest;
-import dev.priyanshu.core.adapter.ProblemSetAdapter;
+import dev.priyanshu.core.adapter.model.CodeforcesRequest;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -16,5 +15,6 @@ class ProblemSetAdapterTest {
     req.setProblemsetName("");
 
     var catalog = adapter.getProblems(req);
+    System.out.println(catalog);
   }
 }
