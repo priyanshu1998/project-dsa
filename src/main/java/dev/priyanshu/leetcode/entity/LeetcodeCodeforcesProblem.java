@@ -1,4 +1,4 @@
-package dev.priyanshu.core.entity.leetcode;
+package dev.priyanshu.leetcode.entity;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import dev.priyanshu.core.entity.BaseProblem;

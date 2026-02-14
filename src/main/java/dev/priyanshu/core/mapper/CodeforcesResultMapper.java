@@ -2,7 +2,7 @@ package dev.priyanshu.core.mapper;
 
 import dev.priyanshu.core.adapter.CodeforcesResponse;
 import dev.priyanshu.core.adapter.ProblemSetResult;
-import dev.priyanshu.core.entity.leetcode.LeetcodeCodeforcesProblem;
+import dev.priyanshu.leetcode.entity.LeetcodeCodeforcesProblem;
 import java.io.IOException;
 import java.util.Optional;
 import org.apache.hc.core5.http.HttpEntity;
@@ -14,19 +14,19 @@ public class CodeforcesResultMapper {
 
   private static final ObjectMapper mapper = new ObjectMapper();
 
-  private JsonNode enrichWithTye(HttpEntity responseEntity) throws IOException {
+  private JsonNode enrichWithType(HttpEntity responseEntity, String type) throws IOException {
     var rootNode = mapper.readTree(responseEntity.getContent());
     ((ObjectNode)
             Optional.ofNullable(rootNode.get(CodeforcesResponse.Fields.result))
                 .orElseThrow(() -> new IllegalStateException("Unexpected Response")))
-        .put("type", ProblemSetResult.PROBLEM_SET);
+        .put("type", type);
 
     return rootNode;
   }
 
   public CodeforcesResponse getResult(HttpEntity entity) {
     try {
-      var node = enrichWithTye(entity);
+      var node = enrichWithType(entity, ProblemSetResult.PROBLEM_SET);
       return mapper.treeToValue(node, CodeforcesResponse.class);
     } catch (IOException ex) {
       var errorResponse = new CodeforcesResponse();
