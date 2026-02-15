@@ -49,4 +49,18 @@ class ContestAdapterTest {
     var submissionStatusList = adapter.getSubmissionStatus(req);
     System.out.println(submissionStatusList);
   }
+
+  @Test
+  void contestStandingsResultSet() {
+    var adapter = new ContestAdapter();
+
+    var req = new CodeforcesRequest();
+    req.setContestId(556L);
+    req.setFrom(1);
+    req.setCount(5);
+    req.setShowUnofficial(true);
+
+    var res = adapter.getContestStanding(req);
+    System.out.println(res);
+  }
 }

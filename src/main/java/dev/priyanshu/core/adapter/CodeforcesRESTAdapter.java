@@ -58,7 +58,7 @@ public abstract class CodeforcesRESTAdapter {
       try {
         return new ObjectMapper().readValue(entity.getContent(), javaType);
       } catch (IOException ex) {
-        LOGGER.trace("Failed to map response for type: {}", ResultType.PROBLEM_SET, ex);
+        LOGGER.trace("Failed to map response for type: {}", ResultType.PROBLEMS_RESULT, ex);
         var errorResponse = new CodeforcesResultListResponse<T>();
         errorResponse.setStatus("500");
         errorResponse.setComment("");

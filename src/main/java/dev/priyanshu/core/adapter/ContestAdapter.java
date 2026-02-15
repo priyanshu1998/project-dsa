@@ -7,15 +7,21 @@ import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.from;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.groupCode;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.gym;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.handle;
+import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.handles;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.includeSources;
+import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.participantType;
+import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.room;
+import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.showUnofficial;
 
 import dev.priyanshu.codeforces.entity.Contest;
 import dev.priyanshu.codeforces.entity.Hack;
 import dev.priyanshu.codeforces.entity.RatingChange;
 import dev.priyanshu.codeforces.entity.Submission;
 import dev.priyanshu.core.adapter.model.CodeforcesRequest;
+import dev.priyanshu.core.adapter.model.CodeforcesResponse;
 import dev.priyanshu.core.adapter.model.CodeforcesResultListResponse;
 import dev.priyanshu.core.annotations.RequestParams;
+import dev.priyanshu.core.mapper.CodeforcesResultMapperCatalog;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Optional;
@@ -73,10 +79,13 @@ public class ContestAdapter extends CodeforcesRESTAdapter {
   }
 
   private static URI getSubmissionStatusURI(CodeforcesRequest request) throws URISyntaxException {
-    LOGGER.trace("getSubmissionStatus, request: {}", request);
+    LOGGER.trace("getSubmissionStatusURI, request: {}", request);
 
     var builder =
         new URIBuilder().setScheme(URIScheme.HTTPS.getId()).setHost(CODEFORCES).setPath(STATUS_API);
+
+    Optional.of(request.getContestId())
+        .ifPresent(v -> builder.setParameter(contestId, String.valueOf(v)));
 
     Optional.ofNullable(request.getAsManager())
         .ifPresent(v -> builder.setParameter(asManager, String.valueOf(v)));
@@ -88,6 +97,40 @@ public class ContestAdapter extends CodeforcesRESTAdapter {
 
     Optional.ofNullable(request.getIncludeSources())
         .ifPresent(v -> builder.setParameter(includeSources, String.valueOf(v)));
+
+    return builder.build();
+  }
+
+  private static URI getContestStandingsURI(CodeforcesRequest request) throws URISyntaxException {
+    LOGGER.trace("getContestStandingsURI, request: {}", request);
+
+    var builder =
+        new URIBuilder()
+            .setScheme(URIScheme.HTTPS.getId())
+            .setHost(CODEFORCES)
+            .setPath(STANDINGS_API);
+
+    Optional.of(request.getContestId())
+        .ifPresent(v -> builder.setParameter(contestId, String.valueOf(v)));
+
+    Optional.ofNullable(request.getAsManager())
+        .ifPresent(v -> builder.setParameter(asManager, String.valueOf(v)));
+
+    Optional.ofNullable(request.getFrom())
+        .ifPresent(v -> builder.setParameter(from, String.valueOf(v)));
+
+    Optional.ofNullable(request.getCount())
+        .ifPresent(v -> builder.setParameter(count, String.valueOf(v)));
+
+    Optional.ofNullable(request.getHandles()).ifPresent(v -> builder.setParameter(handles, v));
+
+    Optional.ofNullable(request.getRoom()).ifPresent(v -> builder.setParameter(room, v));
+
+    Optional.ofNullable(request.getShowUnofficial())
+        .ifPresent(v -> builder.setParameter(showUnofficial, String.valueOf(v)));
+
+    Optional.ofNullable(request.getParticipantType())
+        .ifPresent(v -> builder.setParameter(participantType, String.valueOf(v)));
 
     return builder.build();
   }
@@ -135,14 +178,29 @@ public class ContestAdapter extends CodeforcesRESTAdapter {
 
   @RequestParams(
       required = {contestId},
-      optional = {asManager, handle, from, count, includeSources})
+      optional = {asManager, handles, from, count, includeSources})
   public CodeforcesResultListResponse<Submission> getSubmissionStatus(CodeforcesRequest request) {
     try {
-      var uri = getRatingChangesURI(request);
+      var uri = getSubmissionStatusURI(request);
       return invokeGetRequest(uri, Submission.class);
     } catch (URISyntaxException ex) {
       LOGGER.error(ex.getMessage());
       var errorResponse = new CodeforcesResultListResponse<Submission>();
+      errorResponse.setStatus("500");
+      return errorResponse;
+    }
+  }
+
+  @RequestParams(
+      required = {contestId},
+      optional = {asManager, from, count, handles, room, showUnofficial, participantType})
+  public CodeforcesResponse getContestStanding(CodeforcesRequest request) {
+    try {
+      var uri = getContestStandingsURI(request);
+      return invokeGetRequest(uri, CodeforcesResultMapperCatalog.STANDINGS_API_RESULT_MAPPER);
+    } catch (URISyntaxException ex) {
+      LOGGER.error(ex.getMessage());
+      var errorResponse = new CodeforcesResponse();
       errorResponse.setStatus("500");
       return errorResponse;
     }

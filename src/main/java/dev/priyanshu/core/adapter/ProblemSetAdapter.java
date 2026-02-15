@@ -46,7 +46,7 @@ public class ProblemSetAdapter extends CodeforcesRESTAdapter {
 
     try {
       var uri = getProblemsURI(request);
-      return invokeGetRequest(uri, CodeforcesResultMapperCatalog.PROBLEMSET_API_MAPPER);
+      return invokeGetRequest(uri, CodeforcesResultMapperCatalog.PROBLEMS_API_RESULT_MAPPER);
     } catch (URISyntaxException ex) {
       LOGGER.error(ex.getMessage());
       var errorResponse = new CodeforcesResponse();

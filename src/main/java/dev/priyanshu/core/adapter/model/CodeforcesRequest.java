@@ -1,5 +1,6 @@
 package dev.priyanshu.core.adapter.model;
 
+import dev.priyanshu.codeforces.entity.ParticipantType;
 import java.util.List;
 import lombok.Data;
 import lombok.experimental.FieldNameConstants;
@@ -21,7 +22,12 @@ public class CodeforcesRequest {
   private Boolean asManager;
 
   private String handle;
+  private String handles;
   private Integer from;
   private Integer submissions;
   private Boolean includeSources;
+
+  private Boolean showUnofficial;
+  private ParticipantType participantType;
+  private String room;
 }
