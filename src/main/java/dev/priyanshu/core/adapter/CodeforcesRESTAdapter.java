@@ -2,7 +2,7 @@ package dev.priyanshu.core.adapter;
 
 import dev.priyanshu.core.adapter.model.CodeforcesResponse;
 import dev.priyanshu.core.adapter.model.CodeforcesResultListResponse;
-import dev.priyanshu.core.adapter.model.ResultType;
+import dev.priyanshu.core.adapter.model.result.ResultType;
 import dev.priyanshu.core.mapper.CodeforcesResponseMapStrategy;
 import dev.priyanshu.core.mapper.CodeforcesResultListMapStrategy;
 import java.io.IOException;

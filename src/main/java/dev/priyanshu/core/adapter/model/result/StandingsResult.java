@@ -1,4 +1,4 @@
-package dev.priyanshu.core.adapter.model;
+package dev.priyanshu.core.adapter.model.result;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonTypeName;

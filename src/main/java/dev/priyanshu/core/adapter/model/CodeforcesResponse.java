@@ -1,5 +1,6 @@
 package dev.priyanshu.core.adapter.model;
 
+import dev.priyanshu.core.adapter.model.result.CodeforcesResult;
 import lombok.Data;
 import lombok.experimental.FieldNameConstants;
 

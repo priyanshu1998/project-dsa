@@ -1,4 +1,4 @@
-package dev.priyanshu.core.adapter.model;
+package dev.priyanshu.core.adapter.model.result;
 
 public class ResultType {
 

@@ -1,7 +1,7 @@
 package dev.priyanshu.core.mapper;
 
 import dev.priyanshu.core.adapter.model.CodeforcesResponse;
-import dev.priyanshu.core.adapter.model.ResultType;
+import dev.priyanshu.core.adapter.model.result.ResultType;
 import java.io.IOException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
