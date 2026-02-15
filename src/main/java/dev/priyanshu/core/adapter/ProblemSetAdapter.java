@@ -4,8 +4,10 @@ import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.count;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.problemsetName;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.tags;
 
+import dev.priyanshu.codeforces.entity.Submission;
 import dev.priyanshu.core.adapter.model.CodeforcesRequest;
 import dev.priyanshu.core.adapter.model.CodeforcesResponse;
+import dev.priyanshu.core.adapter.model.CodeforcesResultListResponse;
 import dev.priyanshu.core.annotations.RequestParams;
 import dev.priyanshu.core.mapper.CodeforcesResultMapperCatalog;
 import java.net.URI;
@@ -71,13 +73,13 @@ public class ProblemSetAdapter extends CodeforcesRESTAdapter {
   @RequestParams(
       required = {count},
       optional = {problemsetName})
-  public CodeforcesResponse getRecentActions(CodeforcesRequest request) {
+  public CodeforcesResultListResponse<Submission> getRecentActions(CodeforcesRequest request) {
     try {
       var uri = getRecentActionsURI(request);
-      return invokeGetRequest(uri, CodeforcesResultMapperCatalog.RECENT_STATUS_API_MAPPER);
+      return invokeGetRequest(uri, Submission.class);
     } catch (URISyntaxException ex) {
       LOGGER.error(ex.getMessage());
-      var errorResponse = new CodeforcesResponse();
+      var errorResponse = new CodeforcesResultListResponse<Submission>();
       errorResponse.setStatus("500");
       return errorResponse;
     }

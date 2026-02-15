@@ -33,7 +33,7 @@ public class CodeforcesResultMapperCatalog {
     return ((ObjectNode) rootNode).set("result", newResultNode);
   }
 
-  private static CodeforcesResponseMapper mappingStrategy(String type) {
+  private static CodeforcesResponseMapStrategy mappingStrategy(String type) {
     return (entity) -> {
       try {
         var node = enrichWithType(entity, type);
@@ -49,18 +49,16 @@ public class CodeforcesResultMapperCatalog {
   }
 
   // ProblemSet Adapter
-  public static CodeforcesResponseMapper PROBLEMSET_API_MAPPER =
-      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.PROBLEM_SET);
-  public static CodeforcesResponseMapper RECENT_STATUS_API_MAPPER =
-      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.RECENT_ACTION_LIST);
+  public static CodeforcesResponseMapStrategy PROBLEMSET_API_MAPPER =
+      mappingStrategy(ResultType.PROBLEM_SET);
+  public static CodeforcesResponseMapStrategy RECENT_STATUS_API_MAPPER =
+      mappingStrategy(ResultType.RECENT_ACTION_LIST);
 
   // Contest Adapter
-  public static CodeforcesResponseMapper CONTEST_LIST_API_MAPPER =
-      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.CONTEST_LIST);
-
-  public static CodeforcesResponseMapper HACK_LIST_API_MAPPER =
-      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.HACK_LIST);
-
-  public static CodeforcesResponseMapper RATING_CHANGES_API_MAPPER =
-      CodeforcesResultMapperCatalog.mappingStrategy(ResultType.RATING_CHANGE_LIST);
+  public static CodeforcesResponseMapStrategy CONTEST_LIST_API_MAPPER =
+      mappingStrategy(ResultType.CONTEST_LIST);
+  public static CodeforcesResponseMapStrategy HACK_LIST_API_MAPPER =
+      mappingStrategy(ResultType.HACK_LIST);
+  public static CodeforcesResponseMapStrategy RATING_CHANGES_API_MAPPER =
+      mappingStrategy(ResultType.RATING_CHANGE_LIST);
 }

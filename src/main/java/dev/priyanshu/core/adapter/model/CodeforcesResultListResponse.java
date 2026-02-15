@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 public class CodeforcesResultListResponse<T> {
+
   private String status;
   private String comment;
   private List<T> result;

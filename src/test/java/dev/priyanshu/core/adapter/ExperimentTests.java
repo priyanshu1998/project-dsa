@@ -3,7 +3,7 @@ package dev.priyanshu.core.adapter;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.count;
 import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.problemsetName;
 
-import dev.priyanshu.codeforces.entity.RecentAction;
+import dev.priyanshu.codeforces.entity.Submission;
 import dev.priyanshu.core.adapter.model.CodeforcesRequest;
 import dev.priyanshu.core.adapter.model.CodeforcesResponse;
 import dev.priyanshu.core.adapter.model.CodeforcesResultListResponse;
@@ -21,9 +21,11 @@ import org.junit.platform.commons.logging.LoggerFactory;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
-public class Experiment {
+public class ExperimentTests {
   private static final String CODEFORCES = "codeforces.com"; // host
   private static final String RECENT_STATUS_API = "/api/problemset.recentStatus";
+  private static final TypeReference<CodeforcesResultListResponse<Submission>> type =
+      new TypeReference<>() {};
 
   private static URI getRecentActionsURI(CodeforcesRequest request) throws URISyntaxException {
 
@@ -40,27 +42,21 @@ public class Experiment {
     return builder.build();
   }
 
-  private static final Logger LOGGER = LoggerFactory.getLogger(Experiment.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger(ExperimentTests.class);
 
-  public CodeforcesResultListResponse<RecentAction> BROKENgetRecentActions(
-      CodeforcesRequest request) {
+  public CodeforcesResultListResponse<Submission> FIXEDgetRecentActions(CodeforcesRequest request) {
     try (var httpClient = HttpClients.createDefault()) {
       var uri = getRecentActionsURI(request);
 
       var httpGet = new HttpGet(uri);
       //            LOGGER.info("Invoking request {} ", httpGet);
 
-      var type = new TypeReference<CodeforcesResultListResponse<RecentAction>>() {};
-      CodeforcesResultListResponse<RecentAction> response =
-          httpClient.execute(
-              httpGet,
-              payload -> {
-                ObjectMapper mapper = new ObjectMapper();
-                return mapper.readValue(payload.getEntity().getContent(), type);
-              });
-      //            LOGGER.info("Response code: {}", response.getStatus());
-      //            LOGGER.debug("request uri: {} response: {}", uri, response);
-      return response;
+      return httpClient.execute(
+          httpGet,
+          payload -> {
+            ObjectMapper mapper = new ObjectMapper();
+            return mapper.readValue(payload.getEntity().getContent(), type);
+          });
 
     } catch (IOException ex) {
       //            LOGGER.error(ex.getMessage());
@@ -78,7 +74,7 @@ public class Experiment {
     var req = new CodeforcesRequest();
     req.setMaxCount(20);
 
-    var res = this.BROKENgetRecentActions(req);
-    System.out.println(req);
+    var res = this.FIXEDgetRecentActions(req);
+    System.out.println(res);
   }
 }
