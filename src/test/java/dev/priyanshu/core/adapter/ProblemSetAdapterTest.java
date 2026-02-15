@@ -25,7 +25,7 @@ class ProblemSetAdapterTest {
     var req = new CodeforcesRequest();
     req.setMaxCount(20);
 
-    var recentStatus = adapter.getRecentActions(req);
+    var recentStatus = adapter.getRecentStatus(req);
     System.out.println(recentStatus);
   }
 }

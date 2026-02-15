@@ -51,14 +51,6 @@ public class CodeforcesResultMapperCatalog {
   // ProblemSet Adapter
   public static CodeforcesResponseMapStrategy PROBLEMSET_API_MAPPER =
       mappingStrategy(ResultType.PROBLEM_SET);
-  public static CodeforcesResponseMapStrategy RECENT_STATUS_API_MAPPER =
-      mappingStrategy(ResultType.RECENT_ACTION_LIST);
 
   // Contest Adapter
-  public static CodeforcesResponseMapStrategy CONTEST_LIST_API_MAPPER =
-      mappingStrategy(ResultType.CONTEST_LIST);
-  public static CodeforcesResponseMapStrategy HACK_LIST_API_MAPPER =
-      mappingStrategy(ResultType.HACK_LIST);
-  public static CodeforcesResponseMapStrategy RATING_CHANGES_API_MAPPER =
-      mappingStrategy(ResultType.RATING_CHANGE_LIST);
 }

@@ -19,4 +19,9 @@ public class CodeforcesRequest {
 
   private Long contestId;
   private Boolean asManager;
+
+  private String handle;
+  private Integer from;
+  private Integer submissions;
+  private Boolean includeSources;
 }

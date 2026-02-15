@@ -73,7 +73,7 @@ public class ProblemSetAdapter extends CodeforcesRESTAdapter {
   @RequestParams(
       required = {count},
       optional = {problemsetName})
-  public CodeforcesResultListResponse<Submission> getRecentActions(CodeforcesRequest request) {
+  public CodeforcesResultListResponse<Submission> getRecentStatus(CodeforcesRequest request) {
     try {
       var uri = getRecentActionsURI(request);
       return invokeGetRequest(uri, Submission.class);
