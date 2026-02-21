@@ -1,12 +1,12 @@
 package dev.priyanshu.core.adapter;
 
-import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.count;
-import static dev.priyanshu.core.adapter.model.CodeforcesRequest.Fields.problemsetName;
+import static dev.priyanshu.codeforces.adapter.model.CodeforcesRequest.Fields.count;
+import static dev.priyanshu.codeforces.adapter.model.CodeforcesRequest.Fields.problemsetName;
 
+import dev.priyanshu.codeforces.adapter.model.CodeforcesRequest;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesResponse;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesResultListResponse;
 import dev.priyanshu.codeforces.entity.Submission;
-import dev.priyanshu.core.adapter.model.CodeforcesRequest;
-import dev.priyanshu.core.adapter.model.CodeforcesResponse;
-import dev.priyanshu.core.adapter.model.CodeforcesResultListResponse;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;

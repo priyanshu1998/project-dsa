@@ -1,6 +1,7 @@
 package dev.priyanshu.core.adapter;
 
-import dev.priyanshu.core.adapter.model.CodeforcesRequest;
+import dev.priyanshu.codeforces.adapter.ContestAdapter;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesRequest;
 import org.junit.jupiter.api.Test;
 
 class ContestAdapterTest {

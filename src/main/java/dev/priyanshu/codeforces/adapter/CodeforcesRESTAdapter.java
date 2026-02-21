@@ -1,10 +1,10 @@
-package dev.priyanshu.core.adapter;
+package dev.priyanshu.codeforces.adapter;
 
-import dev.priyanshu.core.adapter.model.CodeforcesResponse;
-import dev.priyanshu.core.adapter.model.CodeforcesResultListResponse;
-import dev.priyanshu.core.adapter.model.result.ResultType;
-import dev.priyanshu.core.mapper.CodeforcesResponseMapStrategy;
-import dev.priyanshu.core.mapper.CodeforcesResultListMapStrategy;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesResponse;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesResultListResponse;
+import dev.priyanshu.codeforces.adapter.model.result.ResultType;
+import dev.priyanshu.codeforces.mapper.CodeforcesResponseMapStrategy;
+import dev.priyanshu.codeforces.mapper.CodeforcesResultListMapStrategy;
 import java.io.IOException;
 import java.net.URI;
 import org.apache.hc.client5.http.classic.methods.HttpGet;

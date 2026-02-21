@@ -1,6 +1,6 @@
-package dev.priyanshu.core.mapper;
+package dev.priyanshu.codeforces.mapper;
 
-import dev.priyanshu.core.adapter.model.CodeforcesResponse;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesResponse;
 import org.apache.hc.core5.http.HttpEntity;
 
 public interface CodeforcesResponseMapStrategy {

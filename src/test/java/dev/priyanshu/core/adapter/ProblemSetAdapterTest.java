@@ -1,6 +1,7 @@
 package dev.priyanshu.core.adapter;
 
-import dev.priyanshu.core.adapter.model.CodeforcesRequest;
+import dev.priyanshu.codeforces.adapter.ProblemSetAdapter;
+import dev.priyanshu.codeforces.adapter.model.CodeforcesRequest;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 

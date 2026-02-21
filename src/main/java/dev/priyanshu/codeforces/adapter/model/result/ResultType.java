@@ -1,4 +1,4 @@
-package dev.priyanshu.core.adapter.model.result;
+package dev.priyanshu.codeforces.adapter.model.result;
 
 public class ResultType {
 

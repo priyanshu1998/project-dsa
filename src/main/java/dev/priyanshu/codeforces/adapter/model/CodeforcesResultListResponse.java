@@ -1,4 +1,4 @@
-package dev.priyanshu.core.adapter.model;
+package dev.priyanshu.codeforces.adapter.model;
 
 import java.util.List;
 import lombok.Data;
